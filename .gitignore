@@ -1,0 +1,29 @@
+# Dependencies & build output
+node_modules/
+dist/
+*.tsbuildinfo
+.vite/
+
+# Environment / secrets
+.env
+.env.*
+*.local
+
+# Editor & OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+*.log
+
+# Local tooling & test artefacts
+.claude/
+.playwright-mcp/
+
+# Unprocessed original photographs (optimised versions live in public/images)
+photos-source/

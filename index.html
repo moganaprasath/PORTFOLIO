@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en" class="no-js" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Moganaprasath V — Finance · Financial Analysis & Investment Research</title>
+    <meta
+      name="description"
+      content="Portfolio of Moganaprasath V, MBA (Finance) candidate at Lovely Professional University and BBA (Finance) graduate of Christ University. Financial analysis, M&A modelling, portfolio construction and published research."
+    />
+    <meta name="author" content="Moganaprasath V" />
+    <meta name="theme-color" content="#080808" />
+    <meta name="color-scheme" content="dark light" />
+
+    <!-- Theme bootstrap: runs before first paint so the wrong theme never flashes.
+         Saved choice wins; otherwise dark (default) unless the system explicitly prefers light. -->
+    <script>
+      (function () {
+        var d = document.documentElement;
+        var t = null;
+        try {
+          t = localStorage.getItem('theme');
+        } catch (e) {}
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        d.setAttribute('data-theme', t);
+        d.classList.replace('no-js', 'js');
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', t === 'light' ? '#f7f5f2' : '#080808');
+        // Safety net: never leave the page hidden if the main script is slow or fails.
+        setTimeout(function () {
+          d.classList.add('is-loaded');
+        }, 2500);
+      })();
+    </script>
+
+    <!-- Open Graph / social (absolute URLs so link previews work on LinkedIn, WhatsApp, etc.) -->
+    <link rel="canonical" href="https://moganaprasath.github.io/PORTFOLIO/" />
+    <meta property="og:url" content="https://moganaprasath.github.io/PORTFOLIO/" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content="Moganaprasath V — Finance Portfolio" />
+    <meta
+      property="og:description"
+      content="MBA (Finance) candidate · Financial analysis, valuation, portfolio research and published research on Bajaj Auto's financing strategy."
+    />
+    <meta property="og:image" content="https://moganaprasath.github.io/PORTFOLIO/images/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Moganaprasath V — Finance portfolio" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Moganaprasath V — Finance Portfolio" />
+    <meta name="twitter:image" content="https://moganaprasath.github.io/PORTFOLIO/images/og-image.jpg" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+    <link rel="preload" as="image" href="/images/hero-portrait.webp" type="image/webp" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="loader" aria-hidden="true">
+      <div class="loader__inner">
+        <span class="loader__mark">M<em>V</em></span>
+        <span class="loader__bar"><span></span></span>
+      </div>
+    </div>
+
+    <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+
+    <header class="site-header" id="site-header">
+      <nav class="nav container" aria-label="Primary">
+        <a class="brand" href="#home" aria-label="Moganaprasath V — back to top">
+          <span class="brand__mark" aria-hidden="true">MV</span>
+          <span class="brand__name">Moganaprasath<span class="brand__dot">.</span></span>
+        </a>
+        <div class="nav__track">
+          <span class="nav__indicator" id="nav-indicator" aria-hidden="true"></span>
+          <ul class="nav__links" id="nav-links"></ul>
+        </div>
+        <div class="nav__actions">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme">
+            <i data-lucide="sun" class="theme-toggle__sun" aria-hidden="true"></i>
+            <i data-lucide="moon" class="theme-toggle__moon" aria-hidden="true"></i>
+          </button>
+          <a class="btn btn--small btn--outline nav__resume" id="nav-resume" download>
+            <i data-lucide="download" aria-hidden="true"></i><span>Resume</span>
+          </a>
+          <button
+            class="nav__toggle"
+            id="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            aria-label="Open menu"
+          >
+            <span></span><span></span>
+          </button>
+        </div>
+      </nav>
+      <div class="mobile-menu" id="mobile-menu" hidden>
+        <ul class="mobile-menu__links" id="mobile-links"></ul>
+        <div class="mobile-menu__foot" id="mobile-foot"></div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="home" data-section="home" aria-labelledby="hero-title"></section>
+      <section class="section" id="about" data-section="about" aria-labelledby="about-title"></section>
+      <section class="section section--alt" id="skills" data-section="skills" aria-labelledby="skills-title"></section>
+      <section class="section" id="projects" data-section="projects" aria-labelledby="projects-title"></section>
+      <section class="section section--tight" id="publication" data-section="projects" aria-labelledby="publication-title"></section>
+      <section class="section section--alt" id="experience" data-section="experience" aria-labelledby="experience-title"></section>
+      <section class="section" id="education" data-section="experience" aria-labelledby="education-title"></section>
+      <section class="section section--alt" id="credentials" data-section="experience" aria-labelledby="credentials-title"></section>
+      <section class="section contact" id="contact" data-section="contact" aria-labelledby="contact-title"></section>
+    </main>
+
+    <footer class="site-footer" id="site-footer"></footer>
+
+    <a class="to-top" href="#home" id="to-top" aria-label="Back to top">
+      <svg class="to-top__ring" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="22" pathLength="100" />
+        <circle class="to-top__progress" id="to-top-progress" cx="24" cy="24" r="22" pathLength="100" />
+      </svg>
+      <i data-lucide="arrow-up" aria-hidden="true"></i>
+    </a>
+
+    <div class="cursor" aria-hidden="true"><span class="cursor__ring"></span><span class="cursor__dot"></span></div>
+
+    <noscript>
+      <style>
+        .loader { display: none; }
+      </style>
+      <div class="noscript">
+        <h1>Moganaprasath V</h1>
+        <p>MBA (Finance) candidate · Financial analysis & investment research.</p>
+        <p>
+          Email: <a href="mailto:moganaprasath1@gmail.com">moganaprasath1@gmail.com</a> ·
+          <a href="https://www.linkedin.com/in/moganaprasath-vasudevan-883b38320/">LinkedIn</a> ·
+          <a href="resume/Moganaprasath_V_Resume.pdf">Resume (PDF)</a>
+        </p>
+      </div>
+    </noscript>
+
+    <script type="module" src="/src/scripts/main.ts"></script>
+  </body>
+</html>
