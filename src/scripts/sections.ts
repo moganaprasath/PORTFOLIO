@@ -115,11 +115,7 @@ export function renderHero(): void {
           <span class="line line--accent" aria-hidden="true"><span class="hero__title-accent">${letters(last, 0.25 + first.length * 0.035)}</span><span class="char hero__period" style="--d:${(0.32 + first.length * 0.035).toFixed(3)}s">.</span></span>
         </h1>
 
-        <p class="hero__role fade-up" style="--d:.75s">
-          <span class="mono">${esc(profile.role)}</span>
-          <span class="hero__role-sep" aria-hidden="true"></span>
-          <span>${esc(profile.headline)}</span>
-        </p>
+        <p class="hero__role fade-up" style="--d:.75s">${esc(profile.headline)}</p>
 
         <p class="hero__intro fade-up" style="--d:.85s">${esc(profile.intro)}</p>
 
@@ -134,6 +130,10 @@ export function renderHero(): void {
         <span class="hero__word" data-parallax="-0.08" aria-hidden="true">Finance</span>
         <div class="hero__ambient" aria-hidden="true"></div>
         <div class="hero__photo-wrap" data-parallax="0.05">
+          <p class="hero__designation fade-up" style="--d:.55s">
+            <span class="pulse" aria-hidden="true"></span>${esc(profile.role)}
+          </p>
+          <span class="hero__designation-line" aria-hidden="true"></span>
           <figure class="hero__photo">
             <img class="hero__img hero__img--studio" src="${esc(profile.portrait.studio)}"
                  srcset="${esc(profile.portrait.studioSmall)} 360w, ${esc(profile.portrait.studio)} ${profile.portrait.studioWidth}w"
@@ -347,6 +347,8 @@ export function renderResearch(): void {
                 <p class="research__summary">${esc(r.summary)}</p>
                 <dl class="research__meta">
                   <div><dt class="mono">${esc(r.venueLabel)}</dt><dd>${esc(r.presentedAt)}</dd></div>
+                  <div><dt class="mono">Year</dt><dd>${esc(r.year)}</dd></div>
+                  <div><dt class="mono">Status</dt><dd>${esc(r.status)}</dd></div>
                 </dl>
               </article>
             </div>`,

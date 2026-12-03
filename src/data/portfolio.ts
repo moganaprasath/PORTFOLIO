@@ -125,6 +125,8 @@ export interface ResearchPresentation {
   presentedAt: string;
   /** Short label shown before the venue. */
   venueLabel: string;
+  year: string;
+  status: string;
   summary: string;
   icon: IconName;
 }
@@ -166,7 +168,7 @@ export const profile: Profile = {
 /** Counts derived directly from the CV — no estimates. */
 export const stats: Stat[] = [
   { value: '8.89', label: 'BBA CGPA, Christ University' },
-  { value: '12', label: 'Finance & management projects' },
+  { value: '11', label: 'Finance & management projects' },
   { value: '8', label: 'Professional certifications' },
   { value: '2', label: 'Research presentations' },
 ];
@@ -227,21 +229,6 @@ export const skillGroups: SkillGroup[] = [
 
 export const projects: Project[] = [
   {
-    title: 'Evolution of Financing Strategy',
-    subject: 'Bajaj Auto Limited',
-    year: '2026',
-    institution: 'Lovely Professional University',
-    context: 'Financial analysis and research',
-    category: 'Corporate Finance',
-    description:
-      'Examined the company’s financing strategy and financial performance. The research was presented at IJABF.',
-    methods: ['Financial Analysis', 'Financing Strategy', 'Research'],
-    entities: ['Bajaj Auto'],
-    featured: true,
-    badge: 'Presented · IJABF',
-    icon: 'presentation',
-  },
-  {
     title: 'M&A Financial Modelling',
     subject: 'Axis Bank & Citibank India',
     year: '2026',
@@ -286,6 +273,7 @@ export const projects: Project[] = [
       'Compared futures and options payoffs and model-based pricing for Larsen & Toubro and TCS.',
     methods: ['Derivatives', 'Option Pricing Models'],
     entities: ['Larsen & Toubro', 'TCS'],
+    featured: true,
     icon: 'chart-line',
   },
   {
@@ -423,7 +411,9 @@ export const research: ResearchPresentation[] = [
   {
     title: 'Impact of Influencers on Retail Investors',
     presentedAt: 'Pinacle',
-    venueLabel: 'Presented at the conference',
+    venueLabel: 'Conference',
+    year: '2026',
+    status: 'Presented',
     summary: 'Research examining the impact of influencers on retail investors, presented at the Pinacle conference.',
     icon: 'users',
   },
@@ -431,6 +421,8 @@ export const research: ResearchPresentation[] = [
     title: 'Evolution of Financing Strategy — Bajaj Auto Limited',
     presentedAt: 'IJABF',
     venueLabel: 'Presented at',
+    year: '2026',
+    status: 'Presented',
     summary: 'Research on Bajaj Auto’s financing strategy and financial performance, presented at IJABF.',
     icon: 'presentation',
   },
@@ -472,7 +464,7 @@ export const scholarships: Scholarship[] = [
     title: 'Christ University Scholarship',
     institution: 'Christ University',
     programme: 'BBA (Finance)',
-    period: '2024',
+    period: '2024 – 2026',
   },
   {
     title: 'Lovely Professional University (LPU) Scholarship',
