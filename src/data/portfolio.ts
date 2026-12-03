@@ -35,15 +35,22 @@ export interface Profile {
   /** Not present in the CV — leave empty unless a verified URL is provided. */
   github: string;
   resumePdf: string;
-  /** Background-removed cut-outs (transparent WebP) so they sit naturally on both themes. */
+  /**
+   * Hero portrait, cropped to the hands.
+   * `studio*` = colour-graded portrait on a charcoal/burgundy backdrop (dark theme).
+   * `src*`    = transparent cut-out of the same photo (light theme).
+   */
   portrait: {
     src: string;
     srcSmall: string;
     width: number;
     height: number;
+    studio: string;
+    studioSmall: string;
+    studioWidth: number;
+    studioHeight: number;
     alt: string;
   };
-  aboutPortrait: { src: string; width: number; height: number; alt: string };
   status: string[];
 }
 
@@ -101,7 +108,8 @@ export interface Education {
 export interface Certification {
   title: string;
   issuer: string;
-  year: string;
+  /** Omit when the completion year is not stated in the CV. */
+  year?: string;
 }
 
 export interface Achievement {
@@ -110,16 +118,23 @@ export interface Achievement {
   icon: 'award' | 'trophy';
 }
 
-export interface Publication {
+/** Research that was presented (not published). */
+export interface ResearchPresentation {
   title: string;
-  journal: string;
-  journalShort: string;
-  year: string;
+  presentedAt: string;
   summary: string;
-  /** TODO: add DOI once confirmed (CV: "DOI and conference details to be added when confirmed"). */
-  doi: string;
-  /** TODO: add conference name once confirmed. */
-  conference: string;
+}
+
+/** A conference attended / participated in. */
+export interface Conference {
+  name: string;
+  summary: string;
+}
+
+export interface Scholarship {
+  institution: string;
+  programme: string;
+  recognition: string;
 }
 
 export const profile: Profile = {
@@ -129,7 +144,7 @@ export const profile: Profile = {
   role: 'MBA (Finance) Candidate',
   headline: 'Financial analysis, valuation & investment research.',
   intro:
-    'BBA (Finance) graduate from Christ University with a CGPA of 8.89, now pursuing an MBA in Finance at Lovely Professional University. I build financial models, analyse portfolios and capital structures, and published research on Bajaj Auto’s financing strategy.',
+    'BBA (Finance) graduate from Christ University with a CGPA of 8.89, now pursuing an MBA in Finance at Lovely Professional University. I build financial models, analyse portfolios and capital structures, and have presented research on the impact of influencers on retail investors.',
   location: 'India',
   email: 'moganaprasath1@gmail.com',
   linkedin: 'https://www.linkedin.com/in/moganaprasath-vasudevan-883b38320/',
@@ -138,17 +153,15 @@ export const profile: Profile = {
   portrait: {
     src: `${base}images/hero-portrait.webp`,
     srcSmall: `${base}images/hero-portrait-360.webp`,
-    width: 556,
-    height: 860,
-    alt: 'Moganaprasath V standing with arms crossed, wearing a navy blazer and white shirt',
+    width: 608,
+    height: 890,
+    studio: `${base}images/hero-portrait-studio.webp`,
+    studioSmall: `${base}images/hero-portrait-studio-360.webp`,
+    studioWidth: 800,
+    studioHeight: 1010,
+    alt: 'Portrait of Moganaprasath V in a beige blazer and white shirt, looking to the side',
   },
-  aboutPortrait: {
-    src: `${base}images/about-portrait.webp`,
-    width: 304,
-    height: 589,
-    alt: 'Moganaprasath V in a beige suit, looking to the side',
-  },
-  status: ['MBA Finance · 2026–2028', 'Published researcher · IJABF'],
+  status: ['MBA Finance · 2026–2028', 'Financial analysis · Valuation'],
 };
 
 /** Counts derived directly from the CV — no estimates. */
@@ -156,13 +169,13 @@ export const stats: Stat[] = [
   { value: '8.89', label: 'BBA CGPA, Christ University' },
   { value: '12', label: 'Finance & management projects' },
   { value: '8', label: 'Professional certifications' },
-  { value: '1', label: 'Published research paper' },
+  { value: '1', label: 'Research presentation (IJABF)' },
 ];
 
 export const about = {
   paragraphs: [
     'I am a finance student who enjoys taking a company apart on paper — its financing choices, capital structure, value creation and risk — and putting the story back together in numbers.',
-    'At Christ University I completed a BBA in Finance (CGPA 8.89), working through projects in M&A modelling, portfolio construction, derivatives pricing and value-based performance. I am now pursuing an MBA in Finance at Lovely Professional University, where my research on Bajaj Auto’s financing strategy was published in the International Journal of Accounting, Business and Finance.',
+    'At Christ University I completed a BBA in Finance (CGPA 8.89), working through projects in M&A modelling, portfolio construction, derivatives pricing and value-based performance. I am now pursuing an MBA in Finance at Lovely Professional University, where I presented research on the impact of influencers on retail investors at IJABF and took part in the Pinacle conference.',
     'Outside the classroom I founded the 1% Investment Club to make stock-market learning a peer activity, led finance for my university’s alumni committee and headed its sports organising committee.',
   ],
   interests: [
@@ -199,20 +212,6 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     index: '03',
-    title: 'Methods Applied',
-    icon: 'calculator',
-    blurb: 'Valuation and performance frameworks used in the projects below.',
-    items: [
-      'Purchase Price Allocation',
-      'Scenario & Trend Analysis',
-      'Valuation Analysis',
-      'SVA · MVA · CVA',
-      'Risk-adjusted Performance Measures',
-      'F&O Payoff & Model Pricing',
-    ],
-  },
-  {
-    index: '04',
     title: 'Power Skills',
     icon: 'users',
     blurb: 'How I work with people, events and stakeholders.',
@@ -236,11 +235,10 @@ export const projects: Project[] = [
     context: 'Financial analysis and research',
     category: 'Corporate Finance',
     description:
-      'Examined the company’s financing strategy and financial performance. The research was published in IJABF and presented at a conference.',
+      'Examined the company’s financing strategy and financial performance.',
     methods: ['Financial Analysis', 'Financing Strategy', 'Research'],
     entities: ['Bajaj Auto'],
     featured: true,
-    badge: 'Published · IJABF',
     icon: 'presentation',
   },
   {
@@ -421,15 +419,18 @@ export const leadership: Role[] = [
   },
 ];
 
-export const publication: Publication = {
-  title: 'Evolution of Financing Strategy — Financial Analysis on Bajaj Auto Limited',
-  journal: 'International Journal of Accounting, Business and Finance',
-  journalShort: 'IJABF',
-  year: '2026',
-  summary: 'Published research paper, also presented at a conference.',
-  doi: '', // TODO: add DOI when confirmed
-  conference: '', // TODO: add conference name when confirmed
+export const research: ResearchPresentation = {
+  title: 'Impact of Influencers on Retail Investors',
+  presentedAt: 'IJABF',
+  summary: 'Research examining how influencers shape the decisions of retail investors, presented at IJABF.',
 };
+
+export const conferences: Conference[] = [
+  {
+    name: 'Pinacle',
+    summary: 'Participated in the Pinacle conference.',
+  },
+];
 
 export const education: Education[] = [
   {
@@ -452,19 +453,14 @@ export const certifications: Certification[] = [
   { title: 'Future Skills with AI', issuer: 'EY', year: '2026' },
   { title: 'Financing Fundamentals: Income Tax', issuer: 'LinkedIn Learning', year: '2026' },
   { title: 'Corporate Finance: ESG', issuer: 'LinkedIn Learning', year: '2026' },
-  { title: 'Corporate Governance', issuer: 'LinkedIn Learning', year: '2026' },
   { title: 'SEBI Investor Certification', issuer: 'SEBI', year: '2025' },
   { title: 'Financial Literacy', issuer: 'NISM', year: '2025' },
   { title: 'Logistics and Supply Chain Management', issuer: 'NPTEL', year: '2024' },
-  { title: 'Sports and Entertainment Management', issuer: 'Christ University', year: '2024' },
+  { title: 'Excel: Beginner to Advanced', issuer: 'Udemy' },
+  { title: 'Excel for Corporate Finance', issuer: 'LinkedIn Learning' },
 ];
 
 export const achievements: Achievement[] = [
-  {
-    title: 'Awarded scholarships in recognition of academic excellence and merit.',
-    period: '2024 – 2028',
-    icon: 'award',
-  },
   {
     title: 'Competed at state level and won a district-level volleyball championship.',
     period: '2026',
@@ -472,20 +468,17 @@ export const achievements: Achievement[] = [
   },
 ];
 
-/** Names that appear in the CV's projects — used for the hero marquee. */
-export const coverage: string[] = [
-  'Bajaj Auto',
-  'Axis Bank',
-  'Citibank India',
-  'TCS',
-  'Maruti Suzuki',
-  'Asian Paints',
-  'Reliance Industries',
-  'Larsen & Toubro',
-  'Tata Motors',
-  'Tata Steel',
-  'Philips India',
-  'Saint-Gobain',
+export const scholarships: Scholarship[] = [
+  {
+    institution: 'Christ University',
+    programme: 'BBA (Finance)',
+    recognition: 'Scholarship recipient in recognition of academic excellence and merit.',
+  },
+  {
+    institution: 'Lovely Professional University (LPU)',
+    programme: 'MBA (Finance)',
+    recognition: 'Scholarship recipient in recognition of academic excellence and merit.',
+  },
 ];
 
 export const nav = [

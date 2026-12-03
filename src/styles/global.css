@@ -1001,11 +1001,6 @@ em {
     stroke-dashoffset: 0;
   }
 }
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
 @keyframes drift {
   0%,
   100% {

@@ -52,7 +52,8 @@ import {
   renderHero,
   renderNav,
   renderProjects,
-  renderPublication,
+  renderResearch,
+  renderScholarships,
   renderSkills,
 } from './sections';
 import {
@@ -78,9 +79,10 @@ renderHero();
 renderAbout();
 renderSkills();
 renderProjects();
-renderPublication();
+renderResearch();
 renderExperience();
 renderEducation();
+renderScholarships();
 renderCredentials();
 renderContact();
 splitWords();

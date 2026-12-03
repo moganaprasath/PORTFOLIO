@@ -1,6 +1,6 @@
 # Moganaprasath V — Finance Portfolio
 
-A personal portfolio for **Moganaprasath V**, MBA (Finance) candidate at Lovely Professional University and BBA (Finance) graduate of Christ University (CGPA 8.89). It covers financial analysis, valuation, portfolio research and published research on Bajaj Auto's financing strategy.
+A personal portfolio for **Moganaprasath V**, MBA (Finance) candidate at Lovely Professional University and BBA (Finance) graduate of Christ University (CGPA 8.89). It covers financial analysis, valuation, portfolio research, his research presentation on the impact of influencers on retail investors (IJABF), and his scholarships.
 
 **Live site:** https://moganaprasath.github.io/PORTFOLIO/
 
@@ -14,6 +14,7 @@ A personal portfolio for **Moganaprasath V**, MBA (Finance) candidate at Lovely 
 
 ## Highlights
 
+- **Portrait.** The hero shows a colour-graded studio portrait on a charcoal and burgundy backdrop in dark mode, and a clean cut-out of the same photo in light mode, both cropped at the hands.
 - **Two designed themes.** Black and crimson dark mode is the default, and there is a separate editorial light mode. The toggle remembers the visitor's choice, follows the system preference on a first visit, and never flashes the wrong theme.
 - **Cinematic motion.** There is a branded loader, the name reveals letter by letter, the portrait wipes in, and credential tags float beside it. Section headings reveal word by word, content enters from different directions as you scroll, and the experience timeline draws itself.
 - **Interactions.** These include:
@@ -66,7 +67,7 @@ npm run dev        # http://localhost:5173/
 ├── index.html                     Page shell, SEO / Open Graph tags, no-flash theme script
 ├── public/
 │   ├── favicon.svg
-│   ├── images/                    Portrait cut-outs (WebP), touch icon, social preview image
+│   ├── images/                    Hero portrait (studio + cut-out, WebP), touch icon, social preview image
 │   └── resume/                    Moganaprasath_V_Resume.pdf
 ├── src/
 │   ├── data/portfolio.ts          All site content (edit this to update the site)
@@ -93,9 +94,10 @@ npm run dev        # http://localhost:5173/
 | --- | --- |
 | Name, intro, email, LinkedIn, GitHub link | `profile` in `src/data/portfolio.ts` |
 | Skills, projects, experience, education, certifications | The matching exports in the same file |
-| Publication DOI and conference | `publication.doi` and `publication.conference` (shown as "to be added" until filled in) |
+| Research presentation and conferences | `research` and `conferences` |
+| Scholarships | `scholarships` |
 | Resume | Replace `public/resume/Moganaprasath_V_Resume.pdf`, keeping the same file name |
-| Photos | Replace the files in `public/images/`. If the size changes, update `profile.portrait` and `profile.aboutPortrait` |
+| Photos | Replace `hero-portrait-studio*.webp` (dark theme) and `hero-portrait*.webp` (light theme) in `public/images/`. If the size changes, update `profile.portrait` |
 | Theme colours | The colour variables at the top of `src/styles/global.css` |
 
 ### Motion

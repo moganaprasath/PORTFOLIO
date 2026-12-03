@@ -2,14 +2,15 @@ import {
   about,
   achievements,
   certifications,
-  coverage,
+  conferences,
   education,
   experience,
   leadership,
   nav,
   profile,
   projects,
-  publication,
+  research,
+  scholarships,
   skillGroups,
   stats,
   type Project,
@@ -91,7 +92,6 @@ const letters = (word: string, start: number, step = 0.035): string =>
 export function renderHero(): void {
   const [first = '', ...rest] = profile.name.split(' ');
   const last = rest.join(' ');
-  const marquee = coverage.map((c) => `<span>${esc(c)}</span><span class="marquee__sep" aria-hidden="true">◆</span>`).join('');
   const bba = education.find((e) => e.detail);
 
   document.getElementById('home')!.innerHTML = `
@@ -136,11 +136,16 @@ export function renderHero(): void {
         <div class="hero__ambient" aria-hidden="true"></div>
         <div class="hero__photo-wrap" data-parallax="0.05">
           <figure class="hero__photo">
-            <img src="${esc(profile.portrait.src)}"
-                 srcset="${esc(profile.portrait.srcSmall)} 360w, ${esc(profile.portrait.src)} ${profile.portrait.width}w"
-                 sizes="(max-width: 720px) 300px, 480px"
-                 width="${profile.portrait.width}" height="${profile.portrait.height}"
+            <img class="hero__img hero__img--studio" src="${esc(profile.portrait.studio)}"
+                 srcset="${esc(profile.portrait.studioSmall)} 360w, ${esc(profile.portrait.studio)} ${profile.portrait.studioWidth}w"
+                 sizes="(max-width: 720px) 300px, 440px"
+                 width="${profile.portrait.studioWidth}" height="${profile.portrait.studioHeight}"
                  alt="${esc(profile.portrait.alt)}" fetchpriority="high" decoding="async" />
+            <img class="hero__img hero__img--cutout" src="${esc(profile.portrait.src)}"
+                 srcset="${esc(profile.portrait.srcSmall)} 360w, ${esc(profile.portrait.src)} ${profile.portrait.width}w"
+                 sizes="(max-width: 720px) 300px, 440px"
+                 width="${profile.portrait.width}" height="${profile.portrait.height}"
+                 alt="${esc(profile.portrait.alt)}" decoding="async" />
           </figure>
         </div>
         ${
@@ -155,8 +160,8 @@ export function renderHero(): void {
         }
         <div class="float-tag float-tag--b" data-parallax="-0.22" aria-hidden="true">
           <div class="float-tag__inner">
-            <span class="float-tag__icon">${icon('book-open-text')}</span>
-            <span class="float-tag__label"><span class="mono">Published</span>${esc(publication.journalShort)} · ${esc(publication.year)}</span>
+            <span class="float-tag__icon">${icon('presentation')}</span>
+            <span class="float-tag__label"><span class="mono">Research presented</span>${esc(research.presentedAt)}</span>
           </div>
         </div>
       </div>
@@ -173,12 +178,6 @@ export function renderHero(): void {
           )
           .join('')}
       </dl>
-    </div>
-
-    <div class="marquee" aria-label="Companies studied and worked with">
-      <p class="marquee__label mono">Companies studied &amp; worked with</p>
-      <div class="marquee__track" aria-hidden="true"><div class="marquee__row">${marquee}${marquee}</div></div>
-      <p class="visually-hidden">${coverage.map(esc).join(', ')}</p>
     </div>`;
 }
 
@@ -186,19 +185,10 @@ export function renderHero(): void {
 
 export function renderAbout(): void {
   const [lead, ...body] = about.paragraphs;
-  const current = education.find((e) => e.current);
   document.getElementById('about')!.innerHTML = `
     <div class="container about">
       ${sectionHead('01', 'About', 'about-title', 'Numbers first, <em>story</em> second.')}
       <div class="about__grid">
-        <figure class="about__photo" data-reveal="left">
-          <div class="about__photo-frame spot">
-            <span class="about__photo-ambient" aria-hidden="true"></span>
-            <img src="${esc(profile.aboutPortrait.src)}" width="${profile.aboutPortrait.width}" height="${profile.aboutPortrait.height}"
-                 alt="${esc(profile.aboutPortrait.alt)}" loading="lazy" decoding="async" data-parallax="0.04" />
-          </div>
-          ${current ? `<figcaption class="about__caption"><span class="mono">Now</span>${esc(current.degree.replace('Master of Business Administration (MBA)', 'MBA'))} · ${esc(current.institution)}</figcaption>` : ''}
-        </figure>
         <div class="about__content">
           <div class="about__text">
             <p class="about__lead" data-reveal="right">${esc(lead ?? '')}</p>
@@ -337,26 +327,39 @@ export function renderProjects(): void {
     </div>`;
 }
 
-/* ---------------------------------------------------------------- Publication */
+/* ---------------------------------------------------------------- Research & conferences */
 
-export function renderPublication(): void {
-  const pending = (label: string) =>
-    `<span class="placeholder" title="To be added once confirmed">${esc(label)}: to be added</span>`;
-  document.getElementById('publication')!.innerHTML = `
-    <div class="container" data-reveal="clip">
-      <article class="publication spot">
-        <span class="publication__quote" aria-hidden="true">“</span>
-        <div class="publication__label">
-          <span class="badge">${icon('book-open-text')} Publication · ${esc(publication.year)}</span>
+export function renderResearch(): void {
+  document.getElementById('research')!.innerHTML = `
+    <div class="container">
+      ${sectionHead('04', 'Research', 'research-title', 'Research &amp; <em>conferences</em>')}
+      <div class="research">
+        <div class="research__main-wrap" data-reveal="clip">
+          <article class="research__main spot">
+            <span class="research__quote" aria-hidden="true">“</span>
+            <span class="badge">${icon('presentation')} Research presentation</span>
+            <p class="research__kicker mono">Research topic</p>
+            <h3 class="research__title">${esc(research.title)}</h3>
+            <p class="research__summary">${esc(research.summary)}</p>
+            <dl class="research__meta">
+              <div><dt class="mono">Presented at</dt><dd>${esc(research.presentedAt)}</dd></div>
+              <div><dt class="mono">Type</dt><dd>Research presentation</dd></div>
+            </dl>
+          </article>
         </div>
-        <h2 class="publication__title" id="publication-title">${esc(publication.title)}</h2>
-        <p class="publication__journal"><em>${esc(publication.journal)}</em> <span class="mono">(${esc(publication.journalShort)})</span></p>
-        <p class="publication__summary">${esc(publication.summary)}</p>
-        <div class="publication__meta">
-          ${publication.doi ? `<a class="link-arrow" ${external(`https://doi.org/${publication.doi}`)}>DOI ${esc(publication.doi)} ${icon('arrow-up-right')}</a>` : pending('DOI')}
-          ${publication.conference ? `<span class="mono">${esc(publication.conference)}</span>` : pending('Conference details')}
+        <div class="research__side">
+          ${conferences
+            .map(
+              (c, i) => `<article class="conf spot" data-initial="${esc(c.name.charAt(0))}" data-reveal="right" style="--d:${0.15 + i * 0.1}s">
+                <span class="conf__icon">${icon('users')}</span>
+                <p class="conf__kicker mono">Conference participation</p>
+                <h3 class="conf__name">${esc(c.name)}</h3>
+                <p class="conf__summary">${esc(c.summary)}</p>
+              </article>`,
+            )
+            .join('')}
         </div>
-      </article>
+      </div>
     </div>`;
 }
 
@@ -378,7 +381,7 @@ function timelineItem(r: Role, i: number): string {
 export function renderExperience(): void {
   document.getElementById('experience')!.innerHTML = `
     <div class="container">
-      ${sectionHead('04', 'Experience', 'experience-title', 'Internships &amp; <em>leadership</em>')}
+      ${sectionHead('05', 'Experience', 'experience-title', 'Internships &amp; <em>leadership</em>')}
       <div class="exp">
         <div>
           <h3 class="sub-title">${icon('briefcase-business')} Internships</h3>
@@ -407,7 +410,7 @@ export function renderExperience(): void {
 export function renderEducation(): void {
   document.getElementById('education')!.innerHTML = `
     <div class="container">
-      ${sectionHead('05', 'Education', 'education-title', 'Academic <em>foundation</em>')}
+      ${sectionHead('06', 'Education', 'education-title', 'Academic <em>foundation</em>')}
       <div class="edu">
         ${education
           .map(
@@ -429,20 +432,45 @@ export function renderEducation(): void {
     </div>`;
 }
 
+/* ---------------------------------------------------------------- Scholarships */
+
+export function renderScholarships(): void {
+  document.getElementById('scholarships')!.innerHTML = `
+    <div class="container">
+      ${sectionHead('07', 'Scholarships', 'scholarships-title', 'Scholarships &amp; <em>academic recognition</em>')}
+      <div class="scholarships">
+        ${scholarships
+          .map(
+            (sch, i) => `<article class="scholar spot" data-reveal="scale" style="--d:${i * 0.12}s">
+              <span class="scholar__seal" aria-hidden="true">${icon('award')}</span>
+              <p class="scholar__kicker mono">Scholarship recipient</p>
+              <h3 class="scholar__inst">${esc(sch.institution)}</h3>
+              <p class="scholar__prog">${esc(sch.programme)}</p>
+              <p class="scholar__text">${esc(sch.recognition)}</p>
+              <span class="scholar__num" aria-hidden="true">0${i + 1}</span>
+            </article>`,
+          )
+          .join('')}
+      </div>
+    </div>`;
+}
+
 /* ---------------------------------------------------------------- Credentials */
 
 export function renderCredentials(): void {
   document.getElementById('credentials')!.innerHTML = `
     <div class="container">
-      ${sectionHead('06', 'Credentials', 'credentials-title', 'Certifications &amp; <em>achievements</em>')}
+      ${sectionHead('08', 'Credentials', 'credentials-title', 'Certifications &amp; <em>achievements</em>')}
       <div class="creds">
-        <ul class="cert-list" data-reveal data-stagger>
+        <ul class="cert-grid" data-reveal data-stagger>
           ${certifications
             .map(
-              (c) => `<li class="cert">
-                <span class="cert__year mono">${esc(c.year)}</span>
-                <span class="cert__title">${esc(c.title)}</span>
-                <span class="cert__issuer">${esc(c.issuer)}</span>
+              (c) => `<li class="cert-card spot">
+                <div class="cert-card__top">
+                  <span class="cert-card__issuer mono">${esc(c.issuer)}</span>
+                  ${c.year ? `<span class="cert-card__year mono">${esc(c.year)}</span>` : ''}
+                </div>
+                <p class="cert-card__title">${esc(c.title)}</p>
               </li>`,
             )
             .join('')}
@@ -468,7 +496,7 @@ export function renderContact(): void {
   document.getElementById('contact')!.innerHTML = `
     <div class="container contact__inner">
       <span class="contact__ambient" aria-hidden="true"></span>
-      <p class="eyebrow" data-reveal><span class="eyebrow__num">07</span><span class="eyebrow__rule"></span>Contact</p>
+      <p class="eyebrow" data-reveal><span class="eyebrow__num">09</span><span class="eyebrow__rule"></span>Contact</p>
       <h2 class="contact__title" id="contact-title" data-reveal="head" data-split>Let’s talk <em>finance</em>.</h2>
       <p class="contact__lede" data-reveal>
         Whether it’s an opportunity, a research question or a conversation about markets and corporate finance,

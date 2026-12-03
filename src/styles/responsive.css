@@ -89,8 +89,12 @@
     border-top: 1px solid var(--line);
   }
 
-  .about__grid {
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+  .about__content,
+  .research {
+    grid-template-columns: 1fr;
+  }
+  .skills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .exp,
   .creds {
@@ -125,13 +129,9 @@
   .edu {
     grid-template-columns: 1fr;
   }
-  .about__grid {
+  .scholarships,
+  .cert-grid {
     grid-template-columns: 1fr;
-  }
-  .about__photo {
-    position: relative;
-    top: 0;
-    max-width: 340px;
   }
   .hero__social {
     margin-left: 0;
@@ -159,26 +159,13 @@
   }
   .float-tag--a {
     left: 0;
-    top: 30%;
+    top: 58%;
   }
   .float-tag--b {
     right: 0;
-    bottom: 14%;
+    bottom: 6%;
   }
-  .marquee {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.9rem;
-  }
-  .marquee__label {
-    padding-inline: var(--gutter);
-    box-shadow: none;
-    background: none;
-  }
-  .marquee__row {
-    font-size: 1.35rem;
-  }
-  .publication__quote {
+  .research__quote {
     font-size: 12rem;
     right: 0.5rem;
     top: -1.5rem;
@@ -242,13 +229,8 @@
     padding-left: 0.25rem;
   }
 
-  .cert {
-    grid-template-columns: 3rem minmax(0, 1fr);
-  }
-  .cert__issuer {
-    grid-column: 2;
-    text-align: left;
-    margin-top: -0.6rem;
+  .scholar__num {
+    display: none;
   }
 
   .tl {
@@ -333,13 +315,6 @@
   }
   .rm-respect .hero__glow {
     animation: none !important;
-  }
-  /* The company strip keeps looping (slower) even with reduced motion; it pauses on hover. */
-  .rm-respect .marquee .marquee__row {
-    animation: marquee 90s linear infinite !important;
-  }
-  .rm-respect .marquee:hover .marquee__row {
-    animation-play-state: paused !important;
   }
   .rm-respect .hero__line path {
     stroke-dashoffset: 0;
