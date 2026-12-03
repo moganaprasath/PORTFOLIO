@@ -464,7 +464,7 @@ export const certifications: Certification[] = [
   { title: 'Excel for Corporate Finance', issuer: 'LinkedIn Learning' },
 ];
 
-/** Academic achievements shown beside the scholarships. APROM details to be added once confirmed. */
+/** Optional academic achievements shown beside the scholarships (none at present). */
 export const achievements: Achievement[] = [];
 
 export const scholarships: Scholarship[] = [
