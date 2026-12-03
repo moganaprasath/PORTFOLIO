@@ -2,7 +2,6 @@ import {
   about,
   achievements,
   certifications,
-  conferences,
   education,
   experience,
   leadership,
@@ -161,7 +160,7 @@ export function renderHero(): void {
         <div class="float-tag float-tag--b" data-parallax="-0.22" aria-hidden="true">
           <div class="float-tag__inner">
             <span class="float-tag__icon">${icon('presentation')}</span>
-            <span class="float-tag__label"><span class="mono">Research presented</span>${esc(research.presentedAt)}</span>
+            <span class="float-tag__label"><span class="mono">Research presented</span>${research.map((r) => esc(r.presentedAt)).join(' · ')}</span>
           </div>
         </div>
       </div>
@@ -332,33 +331,27 @@ export function renderProjects(): void {
 export function renderResearch(): void {
   document.getElementById('research')!.innerHTML = `
     <div class="container">
-      ${sectionHead('04', 'Research', 'research-title', 'Research &amp; <em>conferences</em>')}
+      ${sectionHead('04', 'Research', 'research-title', 'Research <em>presentations</em>')}
       <div class="research">
-        <div class="research__main-wrap" data-reveal="clip">
-          <article class="research__main spot">
-            <span class="research__quote" aria-hidden="true">“</span>
-            <span class="badge">${icon('presentation')} Research presentation</span>
-            <p class="research__kicker mono">Research topic</p>
-            <h3 class="research__title">${esc(research.title)}</h3>
-            <p class="research__summary">${esc(research.summary)}</p>
-            <dl class="research__meta">
-              <div><dt class="mono">Presented at</dt><dd>${esc(research.presentedAt)}</dd></div>
-              <div><dt class="mono">Type</dt><dd>Research presentation</dd></div>
-            </dl>
-          </article>
-        </div>
-        <div class="research__side">
-          ${conferences
-            .map(
-              (c, i) => `<article class="conf spot" data-initial="${esc(c.name.charAt(0))}" data-reveal="right" style="--d:${0.15 + i * 0.1}s">
-                <span class="conf__icon">${icon('users')}</span>
-                <p class="conf__kicker mono">Conference participation</p>
-                <h3 class="conf__name">${esc(c.name)}</h3>
-                <p class="conf__summary">${esc(c.summary)}</p>
-              </article>`,
-            )
-            .join('')}
-        </div>
+        ${research
+          .map(
+            (r, i) => `<div class="research__wrap" data-reveal="clip" style="--d:${i * 0.15}s">
+              <article class="research__card spot">
+                <span class="research__quote" aria-hidden="true">“</span>
+                <div class="research__top">
+                  <span class="research__icon">${icon(r.icon)}</span>
+                  <span class="research__num mono">R/0${i + 1}</span>
+                </div>
+                <p class="research__kicker mono">Research presentation</p>
+                <h3 class="research__title">${esc(r.title)}</h3>
+                <p class="research__summary">${esc(r.summary)}</p>
+                <dl class="research__meta">
+                  <div><dt class="mono">${esc(r.venueLabel)}</dt><dd>${esc(r.presentedAt)}</dd></div>
+                </dl>
+              </article>
+            </div>`,
+          )
+          .join('')}
       </div>
     </div>`;
 }
@@ -435,22 +428,34 @@ export function renderEducation(): void {
 /* ---------------------------------------------------------------- Scholarships */
 
 export function renderScholarships(): void {
+  const cards = [
+    ...scholarships.map(
+      (sch) => `<article class="scholar spot" data-reveal="scale">
+        <div class="scholar__head">
+          <span class="scholar__seal" aria-hidden="true">${icon('award')}</span>
+          <span class="scholar__period mono">${esc(sch.period)}</span>
+        </div>
+        <p class="scholar__kicker mono">Scholarship</p>
+        <h3 class="scholar__inst">${esc(sch.title)}</h3>
+        <p class="scholar__prog">${esc(sch.programme)} · ${esc(sch.institution)}</p>
+      </article>`,
+    ),
+    ...achievements.map(
+      (a) => `<article class="scholar scholar--achievement spot" data-reveal="scale">
+        <div class="scholar__head">
+          <span class="scholar__seal" aria-hidden="true">${icon(a.icon)}</span>
+          <span class="scholar__period mono">${esc(a.period)}</span>
+        </div>
+        <p class="scholar__kicker mono">Achievement</p>
+        <h3 class="scholar__inst">${esc(a.title)}</h3>
+      </article>`,
+    ),
+  ];
   document.getElementById('scholarships')!.innerHTML = `
     <div class="container">
-      ${sectionHead('07', 'Scholarships', 'scholarships-title', 'Scholarships &amp; <em>academic recognition</em>')}
-      <div class="scholarships">
-        ${scholarships
-          .map(
-            (sch, i) => `<article class="scholar spot" data-reveal="scale" style="--d:${i * 0.12}s">
-              <span class="scholar__seal" aria-hidden="true">${icon('award')}</span>
-              <p class="scholar__kicker mono">Scholarship recipient</p>
-              <h3 class="scholar__inst">${esc(sch.institution)}</h3>
-              <p class="scholar__prog">${esc(sch.programme)}</p>
-              <p class="scholar__text">${esc(sch.recognition)}</p>
-              <span class="scholar__num" aria-hidden="true">0${i + 1}</span>
-            </article>`,
-          )
-          .join('')}
+      ${sectionHead('07', 'Scholarships', 'scholarships-title', 'Scholarships &amp; <em>academic achievements</em>')}
+      <div class="scholarships" style="--cols:${Math.min(cards.length, 3)}">
+        ${cards.map((c, i) => c.replace('data-reveal="scale">', `data-reveal="scale" style="--d:${i * 0.12}s">`)).join('')}
       </div>
     </div>`;
 }
@@ -460,33 +465,20 @@ export function renderScholarships(): void {
 export function renderCredentials(): void {
   document.getElementById('credentials')!.innerHTML = `
     <div class="container">
-      ${sectionHead('08', 'Credentials', 'credentials-title', 'Certifications &amp; <em>achievements</em>')}
-      <div class="creds">
-        <ul class="cert-grid" data-reveal data-stagger>
-          ${certifications
-            .map(
-              (c) => `<li class="cert-card spot">
-                <div class="cert-card__top">
-                  <span class="cert-card__issuer mono">${esc(c.issuer)}</span>
-                  ${c.year ? `<span class="cert-card__year mono">${esc(c.year)}</span>` : ''}
-                </div>
-                <p class="cert-card__title">${esc(c.title)}</p>
-              </li>`,
-            )
-            .join('')}
-        </ul>
-        <div class="achievements">
-          ${achievements
-            .map(
-              (a, i) => `<article class="achievement spot" data-reveal="scale" style="--d:${0.15 + i * 0.12}s">
-                <span class="achievement__icon">${icon(a.icon)}</span>
-                <p>${esc(a.title)}</p>
-                <span class="mono">${esc(a.period)}</span>
-              </article>`,
-            )
-            .join('')}
-        </div>
-      </div>
+      ${sectionHead('08', 'Certifications', 'credentials-title', 'Professional <em>certifications</em>')}
+      <ul class="cert-grid" data-reveal data-stagger>
+        ${certifications
+          .map(
+            (c) => `<li class="cert-card spot">
+              <div class="cert-card__top">
+                <span class="cert-card__issuer mono">${esc(c.issuer)}</span>
+                ${c.year ? `<span class="cert-card__year mono">${esc(c.year)}</span>` : ''}
+              </div>
+              <p class="cert-card__title">${esc(c.title)}</p>
+            </li>`,
+          )
+          .join('')}
+      </ul>
     </div>`;
 }
 

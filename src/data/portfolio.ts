@@ -118,23 +118,22 @@ export interface Achievement {
   icon: 'award' | 'trophy';
 }
 
-/** Research that was presented (not published). */
+/** Research that was presented (never published). Exactly two entries. */
 export interface ResearchPresentation {
   title: string;
+  /** Where it was presented, e.g. a conference name. */
   presentedAt: string;
+  /** Short label shown before the venue. */
+  venueLabel: string;
   summary: string;
-}
-
-/** A conference attended / participated in. */
-export interface Conference {
-  name: string;
-  summary: string;
+  icon: IconName;
 }
 
 export interface Scholarship {
+  title: string;
   institution: string;
   programme: string;
-  recognition: string;
+  period: string;
 }
 
 export const profile: Profile = {
@@ -144,7 +143,7 @@ export const profile: Profile = {
   role: 'MBA (Finance) Candidate',
   headline: 'Financial analysis, valuation & investment research.',
   intro:
-    'BBA (Finance) graduate from Christ University with a CGPA of 8.89, now pursuing an MBA in Finance at Lovely Professional University. I build financial models, analyse portfolios and capital structures, and have presented research on the impact of influencers on retail investors.',
+    'BBA (Finance) graduate from Christ University with a CGPA of 8.89, now pursuing an MBA in Finance at Lovely Professional University. I build financial models, analyse portfolios and capital structures, and have presented research at the Pinacle conference and at IJABF.',
   location: 'India',
   email: 'moganaprasath1@gmail.com',
   linkedin: 'https://www.linkedin.com/in/moganaprasath-vasudevan-883b38320/',
@@ -169,13 +168,13 @@ export const stats: Stat[] = [
   { value: '8.89', label: 'BBA CGPA, Christ University' },
   { value: '12', label: 'Finance & management projects' },
   { value: '8', label: 'Professional certifications' },
-  { value: '1', label: 'Research presentation (IJABF)' },
+  { value: '2', label: 'Research presentations' },
 ];
 
 export const about = {
   paragraphs: [
     'I am a finance student who enjoys taking a company apart on paper — its financing choices, capital structure, value creation and risk — and putting the story back together in numbers.',
-    'At Christ University I completed a BBA in Finance (CGPA 8.89), working through projects in M&A modelling, portfolio construction, derivatives pricing and value-based performance. I am now pursuing an MBA in Finance at Lovely Professional University, where I presented research on the impact of influencers on retail investors at IJABF and took part in the Pinacle conference.',
+    'At Christ University I completed a BBA in Finance (CGPA 8.89), working through projects in M&A modelling, portfolio construction, derivatives pricing and value-based performance. I am now pursuing an MBA in Finance at Lovely Professional University, where I presented my research on Bajaj Auto’s financing strategy at IJABF. I also presented research on the impact of influencers on retail investors at the Pinacle conference.',
     'Outside the classroom I founded the 1% Investment Club to make stock-market learning a peer activity, led finance for my university’s alumni committee and headed its sports organising committee.',
   ],
   interests: [
@@ -235,10 +234,11 @@ export const projects: Project[] = [
     context: 'Financial analysis and research',
     category: 'Corporate Finance',
     description:
-      'Examined the company’s financing strategy and financial performance.',
+      'Examined the company’s financing strategy and financial performance. The research was presented at IJABF.',
     methods: ['Financial Analysis', 'Financing Strategy', 'Research'],
     entities: ['Bajaj Auto'],
     featured: true,
+    badge: 'Presented · IJABF',
     icon: 'presentation',
   },
   {
@@ -419,16 +419,20 @@ export const leadership: Role[] = [
   },
 ];
 
-export const research: ResearchPresentation = {
-  title: 'Impact of Influencers on Retail Investors',
-  presentedAt: 'IJABF',
-  summary: 'Research examining how influencers shape the decisions of retail investors, presented at IJABF.',
-};
-
-export const conferences: Conference[] = [
+export const research: ResearchPresentation[] = [
   {
-    name: 'Pinacle',
-    summary: 'Participated in the Pinacle conference.',
+    title: 'Impact of Influencers on Retail Investors',
+    presentedAt: 'Pinacle',
+    venueLabel: 'Presented at the conference',
+    summary: 'Research examining the impact of influencers on retail investors, presented at the Pinacle conference.',
+    icon: 'users',
+  },
+  {
+    title: 'Evolution of Financing Strategy — Bajaj Auto Limited',
+    presentedAt: 'IJABF',
+    venueLabel: 'Presented at',
+    summary: 'Research on Bajaj Auto’s financing strategy and financial performance, presented at IJABF.',
+    icon: 'presentation',
   },
 ];
 
@@ -460,24 +464,21 @@ export const certifications: Certification[] = [
   { title: 'Excel for Corporate Finance', issuer: 'LinkedIn Learning' },
 ];
 
-export const achievements: Achievement[] = [
-  {
-    title: 'Competed at state level and won a district-level volleyball championship.',
-    period: '2026',
-    icon: 'trophy',
-  },
-];
+/** Academic achievements shown beside the scholarships. APROM details to be added once confirmed. */
+export const achievements: Achievement[] = [];
 
 export const scholarships: Scholarship[] = [
   {
+    title: 'Christ University Scholarship',
     institution: 'Christ University',
     programme: 'BBA (Finance)',
-    recognition: 'Scholarship recipient in recognition of academic excellence and merit.',
+    period: '2024',
   },
   {
-    institution: 'Lovely Professional University (LPU)',
+    title: 'Lovely Professional University (LPU) Scholarship',
+    institution: 'Lovely Professional University',
     programme: 'MBA (Finance)',
-    recognition: 'Scholarship recipient in recognition of academic excellence and merit.',
+    period: '2026 – 2028',
   },
 ];
 

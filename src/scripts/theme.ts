@@ -29,7 +29,7 @@ function syncControls(theme: Theme): void {
     btn.setAttribute('aria-pressed', String(theme === 'light'));
     btn.title = `Switch to ${next} theme`;
   });
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'light' ? '#f7f5f2' : '#080808');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'light' ? '#f7f5f2' : '#050505');
 }
 
 function apply(theme: Theme, persist: boolean): void {

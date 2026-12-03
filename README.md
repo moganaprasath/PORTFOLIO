@@ -1,6 +1,6 @@
 # Moganaprasath V — Finance Portfolio
 
-A personal portfolio for **Moganaprasath V**, MBA (Finance) candidate at Lovely Professional University and BBA (Finance) graduate of Christ University (CGPA 8.89). It covers financial analysis, valuation, portfolio research, his research presentation on the impact of influencers on retail investors (IJABF), and his scholarships.
+A personal portfolio for **Moganaprasath V**, MBA (Finance) candidate at Lovely Professional University and BBA (Finance) graduate of Christ University (CGPA 8.89). It covers financial analysis, valuation, portfolio research, two research presentations (Pinacle conference and IJABF), and his scholarships.
 
 **Live site:** https://moganaprasath.github.io/PORTFOLIO/
 
@@ -94,8 +94,8 @@ npm run dev        # http://localhost:5173/
 | --- | --- |
 | Name, intro, email, LinkedIn, GitHub link | `profile` in `src/data/portfolio.ts` |
 | Skills, projects, experience, education, certifications | The matching exports in the same file |
-| Research presentation and conferences | `research` and `conferences` |
-| Scholarships | `scholarships` |
+| Research presentations | `research` |
+| Scholarships and academic achievements | `scholarships` and `achievements` |
 | Resume | Replace `public/resume/Moganaprasath_V_Resume.pdf`, keeping the same file name |
 | Photos | Replace `hero-portrait-studio*.webp` (dark theme) and `hero-portrait*.webp` (light theme) in `public/images/`. If the size changes, update `profile.portrait` |
 | Theme colours | The colour variables at the top of `src/styles/global.css` |
