@@ -35,20 +35,12 @@ export interface Profile {
   /** Not present in the CV — leave empty unless a verified URL is provided. */
   github: string;
   resumePdf: string;
-  /**
-   * Hero portrait, cropped to the hands.
-   * `studio*` = colour-graded portrait on a charcoal/burgundy backdrop (dark theme).
-   * `src*`    = transparent cut-out of the same photo (light theme).
-   */
+  /** Hero portrait: colour-graded transparent cut-out, cropped at the hands (both themes). */
   portrait: {
     src: string;
     srcSmall: string;
     width: number;
     height: number;
-    studio: string;
-    studioSmall: string;
-    studioWidth: number;
-    studioHeight: number;
     alt: string;
   };
   status: string[];
@@ -156,10 +148,6 @@ export const profile: Profile = {
     srcSmall: `${base}images/hero-portrait-360.webp`,
     width: 608,
     height: 890,
-    studio: `${base}images/hero-portrait-studio.webp`,
-    studioSmall: `${base}images/hero-portrait-studio-360.webp`,
-    studioWidth: 800,
-    studioHeight: 1010,
     alt: 'Portrait of Moganaprasath V in a beige blazer and white shirt, looking to the side',
   },
   status: ['MBA Finance · 2026–2028', 'Financial analysis · Valuation'],

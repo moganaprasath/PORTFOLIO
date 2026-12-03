@@ -454,7 +454,7 @@
   transform: scale(1.06);
 }
 
-/* Portrait frame: graded studio portrait (dark) / clean cut-out on a soft backdrop (light) */
+/* Floating cut-out portrait (both themes) with the finance designation above it */
 .hero__photo-wrap {
   position: absolute;
   inset: 0;
@@ -499,62 +499,30 @@
   transform: none;
 }
 .hero__photo {
+  /* floating cut-out portrait: no card, border, radius or backdrop */
   position: relative;
   flex: none;
-  height: 84%;
+  height: 74%;
   max-width: 100%;
-  aspect-ratio: 800 / 1010;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius);
-  background: #0b0a0b;
-  overflow: hidden;
-  isolation: isolate;
-}
-.hero__photo::after {
-  /* thin crimson corner accent */
-  content: '';
-  position: absolute;
-  left: 1.25rem;
-  bottom: 1.25rem;
-  width: 44px;
-  height: 2px;
-  background: var(--accent-strong);
-  z-index: 2;
+  aspect-ratio: 608 / 890;
+  /* soften the crop at the hands so the portrait dissolves into the hero */
+  -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
 }
 .hero__img {
-  position: absolute;
-  inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: 50% 0%;
-  transform-origin: 50% 40%;
-  transition: transform 1.2s var(--ease-out);
-}
-.hero__img--cutout {
-  display: none;
-  inset: auto 0 0 0;
-  height: 88%;
   object-fit: contain;
   object-position: 50% 100%;
   transform-origin: 50% 100%;
-}
-[data-theme='light'] .hero__photo {
-  background:
-    radial-gradient(80% 55% at 50% 38%, var(--ambient), transparent 72%),
-    linear-gradient(180deg, var(--surface), var(--bg-2));
-}
-[data-theme='light'] .hero__img--studio {
-  display: none;
-}
-[data-theme='light'] .hero__img--cutout {
-  display: block;
+  transition: transform 1.2s var(--ease-out);
 }
 .hero__visual:hover .hero__img {
-  transform: scale(1.035);
+  transform: scale(1.03);
 }
 .js .hero__photo {
-  clip-path: inset(100% 0 0 0 round var(--radius));
+  clip-path: inset(100% 0 0 0);
 }
 .js.is-loaded .hero__photo {
   animation: photo-reveal 1.5s var(--ease-in-out) 0.35s both;
@@ -1971,10 +1939,6 @@
   border-radius: 50%;
   background: radial-gradient(circle, rgba(225, 20, 47, 0.16), transparent 62%);
   pointer-events: none;
-}
-:root:not([data-theme='light']) .hero__photo {
-  border-color: rgba(255, 69, 88, 0.35);
-  box-shadow: 0 0 0 1px rgba(255, 69, 88, 0.08), 0 40px 90px -40px rgba(225, 20, 47, 0.6);
 }
 :root:not([data-theme='light']) :is(.skill-card, .feature, .tl__card, .lead, .edu-card, .panel, .scholar, .cert-card) {
   background: linear-gradient(180deg, #151214, #0f0d0e);

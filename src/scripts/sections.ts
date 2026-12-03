@@ -135,16 +135,11 @@ export function renderHero(): void {
           </p>
           <span class="hero__designation-line" aria-hidden="true"></span>
           <figure class="hero__photo">
-            <img class="hero__img hero__img--studio" src="${esc(profile.portrait.studio)}"
-                 srcset="${esc(profile.portrait.studioSmall)} 360w, ${esc(profile.portrait.studio)} ${profile.portrait.studioWidth}w"
-                 sizes="(max-width: 720px) 300px, 440px"
-                 width="${profile.portrait.studioWidth}" height="${profile.portrait.studioHeight}"
-                 alt="${esc(profile.portrait.alt)}" fetchpriority="high" decoding="async" />
-            <img class="hero__img hero__img--cutout" src="${esc(profile.portrait.src)}"
+            <img class="hero__img" src="${esc(profile.portrait.src)}"
                  srcset="${esc(profile.portrait.srcSmall)} 360w, ${esc(profile.portrait.src)} ${profile.portrait.width}w"
-                 sizes="(max-width: 720px) 300px, 440px"
+                 sizes="(max-width: 720px) 280px, 420px"
                  width="${profile.portrait.width}" height="${profile.portrait.height}"
-                 alt="${esc(profile.portrait.alt)}" decoding="async" />
+                 alt="${esc(profile.portrait.alt)}" fetchpriority="high" decoding="async" />
           </figure>
         </div>
         ${

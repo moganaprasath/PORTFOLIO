@@ -14,7 +14,7 @@ A personal portfolio for **Moganaprasath V**, MBA (Finance) candidate at Lovely 
 
 ## Highlights
 
-- **Portrait.** The hero shows a colour-graded studio portrait on a charcoal and burgundy backdrop in dark mode, and a clean cut-out of the same photo in light mode, both cropped at the hands.
+- **Portrait.** The hero shows a floating, colour-graded cut-out portrait (cropped at the hands) directly on the hero background in both themes, with the finance designation above it.
 - **Two designed themes.** Black and crimson dark mode is the default, and there is a separate editorial light mode. The toggle remembers the visitor's choice, follows the system preference on a first visit, and never flashes the wrong theme.
 - **Cinematic motion.** There is a branded loader, the name reveals letter by letter, the portrait wipes in, and credential tags float beside it. Section headings reveal word by word, content enters from different directions as you scroll, and the experience timeline draws itself.
 - **Interactions.** These include:
@@ -67,7 +67,7 @@ npm run dev        # http://localhost:5173/
 ├── index.html                     Page shell, SEO / Open Graph tags, no-flash theme script
 ├── public/
 │   ├── favicon.svg
-│   ├── images/                    Hero portrait (studio + cut-out, WebP), touch icon, social preview image
+│   ├── images/                    Hero portrait cut-out (WebP), touch icon, social preview image
 │   └── resume/                    Moganaprasath_V_Resume.pdf
 ├── src/
 │   ├── data/portfolio.ts          All site content (edit this to update the site)
@@ -97,7 +97,7 @@ npm run dev        # http://localhost:5173/
 | Research presentations | `research` |
 | Scholarships and academic achievements | `scholarships` and `achievements` |
 | Resume | Replace `public/resume/Moganaprasath_V_Resume.pdf`, keeping the same file name |
-| Photos | Replace `hero-portrait-studio*.webp` (dark theme) and `hero-portrait*.webp` (light theme) in `public/images/`. If the size changes, update `profile.portrait` |
+| Photo | Replace `hero-portrait.webp` and `hero-portrait-360.webp` (transparent WebP) in `public/images/`. If the size changes, update `profile.portrait` |
 | Theme colours | The colour variables at the top of `src/styles/global.css` |
 
 ### Motion
